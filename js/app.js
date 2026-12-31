@@ -6,7 +6,6 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY_LETTER = "littleUniverse.customLetter.v1";
   const content = window.STORY_CONTENT;
   if (!content) return;
 
@@ -187,22 +186,8 @@
   /* ------------------------------------------------------------------------
      Populate Content from window.STORY_CONTENT
      ------------------------------------------------------------------------ */
-  function loadSavedLetter() {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY_LETTER);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.paragraphs) && parsed.salutation) {
-        return parsed;
-      }
-    } catch {
-      // Ignore storage error
-    }
-    return null;
-  }
-
   function getActiveLetterData() {
-    return loadSavedLetter() || content.letter;
+    return content.letter;
   }
 
   function syncPictureSources(pictureEl, imgEl, media, hasSmallVariant, sizes) {
@@ -287,7 +272,6 @@
     $("#music-track-title").textContent = content.music.trackTitle;
     $("#mini-track-title").textContent = content.music.trackTitle;
     $("#music-artist").textContent = content.music.artist;
-    $("#music-note").textContent = content.music.note;
     syncPictureSources($("#music-cover-picture"), $("#music-cover"), content.music.cover, false);
 
     // Final
@@ -309,27 +293,6 @@
   /* ------------------------------------------------------------------------
      Our Memories (2-Col Mobile / 3-Col Desktop Masonry + Lightbox + Swipe)
      ------------------------------------------------------------------------ */
-  function renderMemoryFilters() {
-    const bar = $("#memory-filters");
-    bar.innerHTML = "";
-    content.memories.filters.forEach((filterName, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "filter-pill" + (idx === 0 ? " is-active" : "");
-      btn.textContent = filterName;
-      btn.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
-      btn.addEventListener("click", () => {
-        $$(".filter-pill", bar).forEach((p) => {
-          const active = p === btn;
-          p.classList.toggle("is-active", active);
-          p.setAttribute("aria-pressed", active ? "true" : "false");
-        });
-        applyMemoryFilter(filterName);
-      });
-      bar.appendChild(btn);
-    });
-  }
-
   function renderMemories() {
     const grid = $("#memories-grid");
     grid.innerHTML = "";
@@ -387,22 +350,6 @@
     });
 
     currentFilteredMemories = [...content.memories.items];
-  }
-
-  function applyMemoryFilter(filterName) {
-    const items = $$(".memory-item", $("#memories-grid"));
-    items.forEach((li) => {
-      const show = filterName === "All" || li.dataset.category === filterName;
-      li.hidden = !show;
-      if (show) li.classList.add("is-visible");
-    });
-
-    currentFilteredMemories =
-      filterName === "All"
-        ? [...content.memories.items]
-        : content.memories.items.filter((m) => m.category === filterName);
-
-    announce(`${currentFilteredMemories.length} memories shown.`);
   }
 
   function openLightbox(idx) {
@@ -518,14 +465,26 @@
       const li = document.createElement("li");
       li.className = "reveal-item";
 
-      li.innerHTML = `
-        <article class="thing-card">
-          <div class="thing-top">
+      const hasPhoto = Boolean(item.image);
+      const topHtml = hasPhoto
+        ? `<div class="thing-photo-wrap">${buildPictureMarkup({
+            src: item.image,
+            alt: item.alt || item.title,
+            width: item.width || 720,
+            height: item.height || 480,
+            hasModernFormats: Boolean(item.hasModernFormats),
+            hasSmallVariant: false,
+          })}</div>`
+        : `<div class="thing-top">
             <span class="thing-numeral">${escapeHtml(item.numeral)}</span>
             <span class="thing-motif">${createSvgMotif(item.motif)}</span>
           </div>
           <h3 class="thing-title">${escapeHtml(item.title)}</h3>
-          <p class="thing-summary">${escapeHtml(item.summary)}</p>
+          <p class="thing-summary">${escapeHtml(item.summary)}</p>`;
+
+      li.innerHTML = `
+        <article class="thing-card${hasPhoto ? " thing-card--photo" : ""}">
+          ${topHtml}
           <div class="thing-whisper-wrap">
             <button
               type="button"
@@ -569,14 +528,20 @@
       const li = document.createElement("li");
       li.className = `timeline-item timeline-item--${side} reveal-item`;
 
-      const pictureHtml = buildPictureMarkup({
-        src: m.image,
-        alt: m.alt,
-        width: m.width,
-        height: m.height,
-        hasModernFormats: Boolean(m.hasModernFormats),
-        hasSmallVariant: false,
-      });
+      const isVideo = Boolean(m.video);
+      const isPortraitPhoto = !isVideo && Number(m.height) > Number(m.width);
+      const frameMod = isVideo ? " timeline-media-frame--video" : isPortraitPhoto ? " timeline-media-frame--portrait" : "";
+      const innerMod = isVideo ? " timeline-media-inner--portrait" : isPortraitPhoto ? " timeline-media-inner--photo-portrait" : "";
+      const mediaHtml = isVideo
+        ? `<video class="timeline-video" src="${escapeHtml(m.video)}#t=0.001" width="${Number(m.width) || 392}" height="${Number(m.height) || 850}" autoplay loop muted playsinline preload="metadata" loading="lazy" aria-hidden="true"></video>`
+        : buildPictureMarkup({
+            src: m.image,
+            alt: m.alt,
+            width: m.width,
+            height: m.height,
+            hasModernFormats: Boolean(m.hasModernFormats),
+            hasSmallVariant: false,
+          });
 
       li.innerHTML = `
         <div class="timeline-content">
@@ -588,9 +553,9 @@
           <div class="timeline-node"></div>
         </div>
         <div class="timeline-media">
-          <figure class="timeline-media-frame">
-            <div class="timeline-media-inner">
-              ${pictureHtml}
+          <figure class="timeline-media-frame${frameMod}">
+            <div class="timeline-media-inner${innerMod}"${isPortraitPhoto ? ` style="--tl-ratio: ${Number(m.width)} / ${Number(m.height)};"` : ""}>
+              ${mediaHtml}
             </div>
           </figure>
         </div>
@@ -598,6 +563,13 @@
 
       list.appendChild(li);
     });
+
+    if (prefersReducedMotion.matches) {
+      $$(".timeline-video", list).forEach((v) => {
+        v.removeAttribute("autoplay");
+        v.pause();
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -633,18 +605,15 @@
     const fullText = data.salutation || "";
     const typedEl = $("#letter-salutation-typed");
     const cursorEl = $("#type-cursor");
-    const skipBtn = $("#skip-type-btn");
 
     if (prefersReducedMotion.matches || motionPausedByUser) {
       typedEl.textContent = fullText;
       cursorEl.classList.add("is-done");
-      skipBtn.hidden = true;
       return;
     }
 
     typedEl.textContent = "";
     cursorEl.classList.remove("is-done");
-    skipBtn.hidden = false;
 
     let i = 0;
     const step = () => {
@@ -656,7 +625,6 @@
         typingTimer = window.setTimeout(step, delay);
       } else {
         cursorEl.classList.add("is-done");
-        skipBtn.hidden = true;
       }
     };
     step();
@@ -705,92 +673,6 @@
     populateLetterPaper();
     $("#wax-seal-btn").addEventListener("click", openEnvelope);
     $("#refold-letter-btn").addEventListener("click", refoldEnvelope);
-
-    $("#skip-type-btn").addEventListener("click", () => {
-      stopTyping();
-      const data = getActiveLetterData();
-      $("#letter-salutation-typed").textContent = data.salutation;
-      $("#type-cursor").classList.add("is-done");
-      $("#skip-type-btn").hidden = true;
-    });
-
-    const editorDialog = $("#letter-editor-dialog");
-    const form = $("#letter-editor-form");
-    wireDialogEnhancements(editorDialog);
-
-    $("#edit-letter-btn").addEventListener("click", () => {
-      const data = getActiveLetterData();
-      $("#edit-date").value = data.date;
-      $("#edit-salutation").value = data.salutation;
-      $("#edit-paragraphs").value = data.paragraphs.join("\n\n");
-      $("#edit-closing").value = data.closing;
-      $("#edit-signature").value = data.signature;
-      editorDialog.showModal();
-    });
-
-    $("#editor-close-btn").addEventListener("click", () => closeDialogSmooth(editorDialog));
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const updated = {
-        date: $("#edit-date").value.trim(),
-        salutation: $("#edit-salutation").value.trim(),
-        paragraphs: $("#edit-paragraphs").value
-          .split(/\n\s*\n/)
-          .map((s) => s.trim())
-          .filter(Boolean),
-        closing: $("#edit-closing").value.trim(),
-        signature: $("#edit-signature").value.trim(),
-      };
-      try {
-        window.localStorage.setItem(STORAGE_KEY_LETTER, JSON.stringify(updated));
-      } catch {
-        // Ignore storage quota
-      }
-      populateLetterPaper();
-      stopTyping();
-      $("#letter-salutation-typed").textContent = updated.salutation;
-      $("#type-cursor").classList.add("is-done");
-      $("#skip-type-btn").hidden = true;
-      closeDialogSmooth(editorDialog);
-      showToast("Surat berhasil diperbarui.");
-    });
-
-    $("#reset-letter-btn").addEventListener("click", () => {
-      try {
-        window.localStorage.removeItem(STORAGE_KEY_LETTER);
-      } catch {
-        // Ignore
-      }
-      const orig = content.letter;
-      $("#edit-date").value = orig.date;
-      $("#edit-salutation").value = orig.salutation;
-      $("#edit-paragraphs").value = orig.paragraphs.join("\n\n");
-      $("#edit-closing").value = orig.closing;
-      $("#edit-signature").value = orig.signature;
-      populateLetterPaper();
-      $("#letter-salutation-typed").textContent = orig.salutation;
-      showToast("Dikembalikan ke teks surat awal.");
-    });
-
-    $("#copy-letter-json-btn").addEventListener("click", async () => {
-      const snippet = {
-        date: $("#edit-date").value.trim(),
-        salutation: $("#edit-salutation").value.trim(),
-        paragraphs: $("#edit-paragraphs").value
-          .split(/\n\s*\n/)
-          .map((s) => s.trim())
-          .filter(Boolean),
-        closing: $("#edit-closing").value.trim(),
-        signature: $("#edit-signature").value.trim(),
-      };
-      try {
-        await navigator.clipboard.writeText(JSON.stringify(snippet, null, 2));
-        showToast("Config surat disalin ke clipboard.");
-      } catch {
-        showToast("Gagal menyalin otomatis. Pilih teks secara manual.");
-      }
-    });
   }
 
   /* ------------------------------------------------------------------------
@@ -813,7 +695,6 @@
     const volumeSlider = $("#music-volume");
     const currentTimeEl = $("#music-current-time");
     const durationEl = $("#music-duration");
-    const fileInput = $("#audio-file-input");
     const badge = $("#music-source-badge");
 
     syncSliderVars(progressSlider);
@@ -834,15 +715,16 @@
       audioEl,
       onStateChange: (playing) => updatePlayIcons(playing),
       onUpdate: (curr, dur) => {
-        const safeDur = dur > 0 ? dur : 113;
+        const hasDur = Number.isFinite(dur) && dur > 0;
+        const safeDur = hasDur ? dur : 100;
         if (!isScrubbing) {
           progressSlider.max = String(safeDur);
           progressSlider.value = String(Math.min(curr, safeDur));
           syncSliderVars(progressSlider);
-          progressSlider.setAttribute("aria-valuetext", `${formatTime(curr)} of ${formatTime(safeDur)}`);
+          progressSlider.setAttribute("aria-valuetext", hasDur ? `${formatTime(curr)} of ${formatTime(dur)}` : `${formatTime(curr)}`);
         }
         currentTimeEl.textContent = formatTime(curr);
-        durationEl.textContent = dur > 0 ? formatTime(dur) : "1:53";
+        durationEl.textContent = hasDur ? formatTime(dur) : "0:00";
       },
     });
 
@@ -872,18 +754,6 @@
       const vol = Number(volumeSlider.value);
       audioEngine.setVolume(vol);
       volumeSlider.setAttribute("aria-valuetext", `${Math.round(vol * 100)}%`);
-    });
-
-    fileInput.addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      audioEngine.loadLocalFile(file);
-      const cleanName = file.name.replace(/\.[^.]+$/, "");
-      $("#music-track-title").textContent = cleanName;
-      $("#mini-track-title").textContent = cleanName;
-      $("#music-artist").textContent = "Local Audio Selected · Press Play";
-      badge.textContent = "Personal Song · Ready";
-      showToast(`Lagu "${cleanName}" siap diputar.`);
     });
   }
 
@@ -969,6 +839,13 @@
       $(".icon-play", motionBtn).hidden = !motionPausedByUser;
       $(".pill-label", motionBtn).textContent = motionPausedByUser ? "Resume motion" : "Pause motion";
       motionBtn.setAttribute("aria-label", motionPausedByUser ? "Resume ambient motion" : "Pause ambient motion");
+      $$(".timeline-video").forEach((v) => {
+        if (motionPausedByUser) {
+          v.pause();
+        } else if (!prefersReducedMotion.matches) {
+          v.play().catch(() => {});
+        }
+      });
       announce(motionPausedByUser ? "Ambient motion paused." : "Ambient motion resumed.");
     });
 
@@ -1154,7 +1031,7 @@
     $("#open-world-btn").addEventListener("click", (e) => {
       const r = e.currentTarget.getBoundingClientRect();
       spawnHeartBurst(r.left + r.width / 2, r.top + r.height / 2, 10);
-      $("#memories").scrollIntoView({
+      $("#music").scrollIntoView({
         behavior: prefersReducedMotion.matches ? "auto" : "smooth",
         block: "start",
       });
@@ -1208,7 +1085,6 @@
   function init() {
     document.body.classList.add("is-loading");
     hydrateStaticText();
-    renderMemoryFilters();
     renderMemories();
     renderLittleThings();
     renderTimeline();
