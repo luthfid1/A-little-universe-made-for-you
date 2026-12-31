@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>For Someone Special — A Little Universe Made for You</title>
+  <meta name="description" content="A little place where all my favorite memories live. A romantic editorial digital love story crafted with warmth.">
+  <meta name="theme-color" content="#FAF5EE">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script src="js/content.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- Skip Link -->
+  <a href="#hero-heading" class="skip-link visually-hidden">Skip to content</a>
+
+  <!-- Subtle Grain Texture Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Delicate Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Aesthetic Loading Curtain -->
+  <div class="loading-screen" id="loading-screen" aria-hidden="true">
+    <div class="loading-inner">
+      <span class="loading-star" id="loading-monogram">✦</span>
+      <p class="loading-caption" id="loading-text">Opening a little universe…</p>
+      <div class="loading-line">
+        <span class="loading-line-fill"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Floating Stars & Petals Layer -->
+  <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Subtle Editorial Custom Cursor (Desktop Fine Pointer Only) -->
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+    <span class="cursor-dot"></span>
+    <span class="cursor-ring"></span>
+  </div>
+
+  <!-- Mobile Nav Dim Scrim -->
+  <div class="nav-scrim" id="nav-scrim" hidden aria-hidden="true"></div>
+
+  <!-- Minimal Floating Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark" aria-label="Back to top — A Little Universe">
+        <svg class="brand-star" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+          <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" fill="currentColor"/>
+        </svg>
+        <span class="brand-text">A Little Universe</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#memories">Memories</a></li>
+          <li><a href="#letter">Letter</a></li>
+          <li><a href="#little-things">Little Things</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#music">Music</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-pill"
+          id="motion-toggle"
+          aria-label="Pause ambient motion"
+        >
+          <svg class="icon-pause" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+            <path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-play" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" hidden>
+            <path d="M8 5.5l11 6.5-11 6.5V5.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span class="pill-label">Pause motion</span>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open menu"
+        >
+          <span class="hamburger-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Animated Collapsible Mobile Drawer -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" inert>
+      <div class="mobile-nav-inner">
+        <ul class="mobile-nav-list">
+          <li><a href="#memories"><span class="nav-num">01</span><span>Memories</span></a></li>
+          <li><a href="#letter"><span class="nav-num">02</span><span>Letter</span></a></li>
+          <li><a href="#little-things"><span class="nav-num">03</span><span>Little Things</span></a></li>
+          <li><a href="#timeline"><span class="nav-num">04</span><span>Timeline</span></a></li>
+          <li><a href="#music"><span class="nav-num">05</span><span>Music</span></a></li>
+          <li><a href="#final"><span class="nav-num">06</span><span>Epilogue</span></a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ================================================================
+         HERO SECTION
+         ================================================================ -->
+    <section class="hero section" id="hero">
+      <div class="hero-glow hero-glow--left" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--right" aria-hidden="true"></div>
+
+      <!-- Delicate Background Line Art Ornament -->
+      <svg class="hero-ornament hero-ornament--top" aria-hidden="true" viewBox="0 0 180 180">
+        <circle cx="90" cy="90" r="78" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 6"/>
+        <path d="M90 10L93 87L170 90L93 93L90 170L87 93L10 90L87 87Z" fill="none" stroke="currentColor" stroke-width="0.5"/>
+      </svg>
+
+      <div class="container hero-grid">
+        <div class="hero-copy parallax-layer">
+          <p class="eyebrow hero-stagger" id="hero-eyebrow">A Little Universe Made for You</p>
+
+          <h1 class="hero-title hero-stagger" id="hero-heading" tabindex="-1">
+            For Someone Special
+          </h1>
+
+          <p class="hero-subtitle hero-stagger" id="hero-subtitle">
+            A little place where all my favorite memories live.
+          </p>
+
+          <div class="hero-actions hero-stagger">
+            <button type="button" class="btn btn-primary" id="open-world-btn">
+              <span id="hero-btn-label">Open Our Little World</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
+                <path d="M12 5v14m0 0l-5.5-5.5M12 19l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <p class="hero-edition hero-stagger" id="hero-edition">luthfiDn · </p>
+        </div>
+
+        <div class="hero-visual parallax-layer">
+          <div class="hero-frame-outer">
+            <span class="hero-corner-stamp" id="hero-corner-stamp" aria-hidden="true">Always a little magic</span>
+
+            <figure class="hero-photo-card">
+              <div class="hero-photo-arch">
+                <picture id="hero-picture">
+                  <source
+                    type="image/avif"
+                    srcset="assets/images/hero-480.avif 480w, assets/images/hero.avif 810w"
+                    sizes="(max-width: 599px) 78vw, (max-width: 899px) 360px, 405px"
+                  >
+                  <source
+                    type="image/webp"
+                    srcset="assets/images/hero-480.webp 480w, assets/images/hero.webp 810w"
+                    sizes="(max-width: 599px) 78vw, (max-width: 899px) 360px, 405px"
+                  >
+                  <img
+                    id="hero-image"
+                    src="assets/images/hero.jpg"
+                    alt="Rangkaian mawar blush, ranunculus krem, dan baby's breath kering di meja linen diterpa cahaya jendela sore"
+                    width="810"
+                    height="1080"
+                    fetchpriority="high"
+                    decoding="async"
+                  >
+                </picture>
+              </div>
+              <figcaption class="hero-frame-note">
+                <span class="dot-rose" aria-hidden="true"></span>
+                <span id="hero-frame-note">No. 01 — Kept with warmth</span>
+              </figcaption>
+            </figure>
+
+            <!-- Floating pressed-botanical micro SVG accent -->
+            <svg class="hero-botanical" aria-hidden="true" viewBox="0 0 120 150">
+              <path d="M62 142 C58 100, 62 60, 48 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M56 105 C38 96, 28 84, 24 72 C40 76, 52 86, 56 105Z" fill="none" stroke="currentColor" stroke-width="1"/>
+              <path d="M59 86 C76 74, 88 64, 94 52 C76 56, 65 66, 59 86Z" fill="none" stroke="currentColor" stroke-width="1"/>
+              <path d="M52 54 C36 46, 28 36, 26 26 C40 30, 48 40, 52 54Z" fill="none" stroke="currentColor" stroke-width="1"/>
+              <circle cx="48" cy="18" r="3.5" fill="currentColor" opacity="0.45"/>
+              <circle cx="62" cy="24" r="2.2" fill="currentColor" opacity="0.35"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span class="cue-line"></span>
+        <span class="cue-text">Scroll softly</span>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         QUIET EDITORIAL INTERLUDE
+         ================================================================ -->
+    <section class="interlude" aria-label="Opening quote">
+      <div class="container interlude-inner reveal-item">
+        <span class="ornament-divider" aria-hidden="true">✦</span>
+        <blockquote class="interlude-quote" id="interlude-quote">
+          Di antara begitu banyak hari biasa, kehadiranmu selalu tahu cara membuatnya terasa layak untuk diingat.
+        </blockquote>
+        <p class="interlude-attribution" id="interlude-attribution">A quiet note before you begin</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         OUR MEMORIES (MOBILE 2-COL / DESKTOP 3-COL PINTEREST MASONRY)
+         ================================================================ -->
+    <section class="section memories-section" id="memories" aria-labelledby="memories-heading">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <p class="eyebrow" id="memories-eyebrow">Chapter I · Digital Scrapbook</p>
+          <h2 class="section-title" id="memories-heading">Our Memories</h2>
+          <p class="section-desc" id="memories-desc">
+            Potongan kecil cahaya, tawa, dan hari-hari tenang yang diam-diam ingin aku simpan lebih lama.
+          </p>
+        </header>
+
+        <div class="filter-bar reveal-item" id="memory-filters" role="group" aria-label="Filter memories by mood"></div>
+
+        <ul class="masonry-grid" id="memories-grid"></ul>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         A LETTER FOR YOU
+         ================================================================ -->
+    <section class="section letter-section" id="letter" aria-labelledby="letter-heading">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <p class="eyebrow" id="letter-eyebrow">Chapter II · Personal Correspondence</p>
+          <h2 class="section-title" id="letter-heading">A Letter for You</h2>
+          <p class="section-desc" id="letter-subtitle">
+            Ketuk segel lilinnya untuk membuka halaman surat kecil ini.
+          </p>
+        </header>
+
+        <div class="letter-stage reveal-item" id="letter-stage" data-state="sealed">
+          <!-- Sealed Envelope View -->
+          <div class="envelope-wrapper" id="envelope-wrapper">
+            <div class="envelope">
+              <div class="envelope-back" aria-hidden="true"></div>
+              <div class="envelope-letter-peek" aria-hidden="true">
+                <span class="peek-line"></span>
+                <span class="peek-line peek-line--short"></span>
+              </div>
+              <div class="envelope-pocket" aria-hidden="true"></div>
+              <div class="envelope-flap" aria-hidden="true"></div>
+
+              <div class="envelope-stamp" aria-hidden="true">
+                <span id="envelope-stamp-label">POST · 2026</span>
+              </div>
+
+              <p class="envelope-addressee" id="envelope-label">For You, Only You</p>
+
+              <button
+                type="button"
+                class="wax-seal-btn"
+                id="wax-seal-btn"
+                aria-label="Open the letter by breaking the wax seal"
+              >
+                <span class="wax-seal-ring" aria-hidden="true">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+                    <path d="M12 20.5c-.3 0-.6-.1-.8-.3C7.2 16.8 4 13.8 4 9.9 4 7.3 6 5.2 8.6 5.2c1.4 0 2.7.7 3.4 1.8.7-1.1 2-1.8 3.4-1.8C18 5.2 20 7.3 20 9.9c0 3.9-3.2 6.9-7.2 10.3-.2.2-.5.3-.8.3Z" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="wax-seal-hint">Tap to unseal</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Opened Stationery Paper -->
+          <article class="letter-paper" id="letter-paper" aria-label="Personal letter" hidden>
+            <div class="paper-watermark" aria-hidden="true">✦</div>
+            <div class="paper-header">
+              <p class="paper-date" id="letter-date"></p>
+              <span class="paper-mark" aria-hidden="true">Private Note</span>
+            </div>
+
+            <p class="paper-salutation">
+              <span id="letter-salutation-typed"></span><span class="type-cursor" id="type-cursor" aria-hidden="true"></span>
+            </p>
+
+            <div class="paper-body" id="letter-body"></div>
+
+            <footer class="paper-footer">
+              <p class="paper-closing" id="letter-closing"></p>
+              <p class="paper-signature" id="letter-signature"></p>
+            </footer>
+
+            <div class="paper-controls">
+              <button type="button" class="text-btn" id="skip-type-btn" hidden>Tampilkan seluruh teks</button>
+              <button type="button" class="text-btn" id="edit-letter-btn">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15">
+                  <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Edit surat</span>
+              </button>
+              <button type="button" class="text-btn" id="refold-letter-btn">Lipat kembali</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         LITTLE THINGS ABOUT YOU
+         ================================================================ -->
+    <section class="section things-section" id="little-things" aria-labelledby="things-heading">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <p class="eyebrow" id="things-eyebrow">Chapter III · Notes I Keep</p>
+          <h2 class="section-title" id="things-heading">Little Things About You</h2>
+          <p class="section-desc" id="things-desc"></p>
+        </header>
+
+        <ul class="things-grid" id="things-grid"></ul>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         OUR TIMELINE
+         ================================================================ -->
+    <section class="section timeline-section" id="timeline" aria-labelledby="timeline-heading">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <p class="eyebrow" id="timeline-eyebrow">Chapter IV · How It Unfolded</p>
+          <h2 class="section-title" id="timeline-heading">Our Timeline</h2>
+          <p class="section-desc" id="timeline-desc"></p>
+        </header>
+
+        <div class="timeline-wrapper" id="timeline-wrapper">
+          <div class="timeline-track" aria-hidden="true">
+            <span class="timeline-track-fill" id="timeline-track-fill"></span>
+          </div>
+          <ol class="timeline-list" id="timeline-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         MUSIC SECTION
+         ================================================================ -->
+    <section class="section music-section" id="music" aria-labelledby="music-heading">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <p class="eyebrow" id="music-eyebrow">Chapter V · Ambient Soundtrack</p>
+          <h2 class="section-title" id="music-heading">A Song for This Page</h2>
+          <p class="section-desc" id="music-desc"></p>
+        </header>
+
+        <div class="player-card reveal-item" id="player-card">
+          <!-- Vinyl + Album Cover Composition -->
+          <div class="player-artwork">
+            <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label">
+                <span>✦</span>
+              </div>
+            </div>
+            <div class="cover-frame">
+              <picture id="music-cover-picture">
+                <source type="image/avif" srcset="assets/images/album-cover.avif">
+                <source type="image/webp" srcset="assets/images/album-cover.webp">
+                <img
+                  id="music-cover"
+                  src="assets/images/album-cover.jpg"
+                  alt="Langit senja bertabur bintang lembut dengan gradasi dusty rose dan siluet dahan willow"
+                  width="720"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+            </div>
+          </div>
+
+          <!-- Minimalist Controls -->
+          <div class="player-meta">
+            <p class="player-badge" id="music-source-badge">Original Piano · Press Play</p>
+            <h3 class="player-title" id="music-track-title">Nocturne in Cream &amp; Rose</h3>
+            <p class="player-artist" id="music-artist">Felt Piano Ambient · Original for this story</p>
+
+            <div class="player-seek">
+              <label for="music-progress" class="visually-hidden">Track progress</label>
+              <input
+                type="range"
+                id="music-progress"
+                class="story-slider"
+                min="0"
+                max="113"
+                step="0.1"
+                value="0"
+                aria-valuetext="0:00 of 1:53"
+              >
+              <div class="player-times">
+                <span id="music-current-time">0:00</span>
+                <span id="music-duration">1:53</span>
+              </div>
+            </div>
+
+            <div class="player-controls-row">
+              <button
+                type="button"
+                class="player-secondary-btn"
+                id="music-restart-btn"
+                aria-label="Restart song"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                  <path d="M5 12a7 7 0 1 0 2.1-5L5 9.1M5 5v4.1h4.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                class="player-play-btn"
+                id="music-play-btn"
+                aria-label="Play song"
+              >
+                <svg class="play-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+                  <path d="M8 5.2l11 6.8-11 6.8V5.2z" fill="currentColor"/>
+                </svg>
+                <svg class="pause-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" hidden>
+                  <path d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z" fill="currentColor"/>
+                </svg>
+              </button>
+
+              <div class="volume-control">
+                <label for="music-volume" class="visually-hidden">Volume</label>
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17">
+                  <path d="M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <input
+                  type="range"
+                  id="music-volume"
+                  class="story-slider story-slider--compact"
+                  min="0"
+                  max="1"
+                  step="0.02"
+                  value="0.72"
+                  aria-valuetext="72%"
+                >
+              </div>
+            </div>
+
+            <div class="player-custom-audio">
+              <p class="player-note" id="music-note"></p>
+              <label for="audio-file-input" class="file-pill">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15">
+                  <path d="M9 18V6l11-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm11-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Ganti dengan file audio (.mp3)</span>
+              </label>
+              <input type="file" id="audio-file-input" accept="audio/*" class="visually-hidden">
+            </div>
+          </div>
+
+          <audio id="bg-audio" preload="none"></audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         FINAL SECTION
+         ================================================================ -->
+    <section class="section final-section" id="final" aria-labelledby="final-heading">
+      <div class="final-aura" aria-hidden="true"></div>
+      <div class="container final-inner">
+        <div class="final-photo-wrap reveal-item">
+          <figure class="final-cameo">
+            <picture id="final-picture">
+              <source
+                type="image/avif"
+                srcset="assets/images/finale-480.avif 480w, assets/images/finale.avif 600w"
+                sizes="(max-width: 480px) 220px, 270px"
+              >
+              <source
+                type="image/webp"
+                srcset="assets/images/finale-480.webp 480w, assets/images/finale.webp 600w"
+                sizes="(max-width: 480px) 220px, 270px"
+              >
+              <img
+                id="final-image"
+                src="assets/images/finale.jpg"
+                alt="Detail buket mawar blush dan ranunculus krem bermandikan cahaya lembut sore"
+                width="600"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+            </picture>
+          </figure>
+        </div>
+
+        <p class="eyebrow reveal-item" id="final-eyebrow">Epilogue · Always Worth Keeping</p>
+        <h2 class="final-title reveal-item" id="final-heading">And If I Could Make One More Thing...</h2>
+        <p class="final-message reveal-item" id="final-message"></p>
+        <p class="final-subnote reveal-item" id="final-subnote"></p>
+
+        <div class="final-actions reveal-item">
+          <button type="button" class="btn btn-primary btn-replay" id="replay-story-btn">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+              <path d="M5 12a7 7 0 1 0 2.1-5L5 9.1M5 5v4.1h4.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="final-btn-label">Replay Our Story</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Whisper-Quiet Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">Made with patience, soft light, and a quiet kind of care.</p>
+      <div class="footer-links">
+        <button type="button" class="text-btn" id="customize-guide-btn">Personalize this page</button>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span id="footer-year">2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subtle Mini Audio Pill (shown only while playing) -->
+  <div class="mini-player" id="mini-player" hidden>
+    <button type="button" class="mini-player-btn" id="mini-play-btn" aria-label="Pause music">
+      <span class="mini-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span class="mini-title" id="mini-track-title">Nocturne in Cream &amp; Rose</span>
+    </button>
+  </div>
+
+  <!-- Live Status Region for Subtle Feedback -->
+  <div class="visually-hidden" id="live-status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Subtle Toast Notification -->
+  <div class="toast-banner" id="toast-banner" popover="manual" aria-live="polite">
+    <span id="toast-text">Saved.</span>
+  </div>
+
+  <!-- ================================================================
+       LIGHTBOX MODAL (<dialog closedby="any">) — Fullscreen on Mobile
+       ================================================================ -->
+  <dialog id="lightbox-dialog" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <div class="lightbox-meta-row">
+          <span id="lightbox-counter">01 / 06</span>
+          <span aria-hidden="true">·</span>
+          <span id="lightbox-category"></span>
+        </div>
+        <button type="button" class="lightbox-close" id="lightbox-close-btn" aria-label="Close lightbox" autofocus>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="lightbox-media-wrap" id="lightbox-swipe-area">
+        <button type="button" class="lightbox-nav lightbox-nav--desktop lightbox-nav--prev" data-lightbox-prev aria-label="Previous memory">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="lightbox-image-frame">
+          <picture id="lightbox-picture">
+            <source id="lightbox-source-avif" type="image/avif" srcset="">
+            <source id="lightbox-source-webp" type="image/webp" srcset="">
+            <img id="lightbox-img" src="" alt="" decoding="async">
+          </picture>
+        </div>
+
+        <button type="button" class="lightbox-nav lightbox-nav--desktop lightbox-nav--next" data-lightbox-next aria-label="Next memory">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="lightbox-details">
+        <p class="lightbox-date" id="lightbox-date"></p>
+        <h1 class="lightbox-title" id="lightbox-title"></h1>
+        <p class="lightbox-note" id="lightbox-note"></p>
+      </div>
+
+      <!-- Thumb-friendly bottom controls on mobile -->
+      <div class="lightbox-mobile-bar">
+        <button type="button" class="lightbox-nav" id="lightbox-prev-btn" aria-label="Previous memory">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <span class="lightbox-swipe-hint">Geser foto untuk berpindah</span>
+        <button type="button" class="lightbox-nav" id="lightbox-next-btn" aria-label="Next memory">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ================================================================
+       EDIT LETTER MODAL (<dialog closedby="any">)
+       ================================================================ -->
+  <dialog id="letter-editor-dialog" class="editor-dialog" closedby="any" aria-labelledby="editor-title">
+    <form class="editor-shell" id="letter-editor-form">
+      <div class="editor-header">
+        <div>
+          <p class="eyebrow">Stationery Editor</p>
+          <h1 class="editor-title" id="editor-title">Tulis Ulang Suratmu</h1>
+        </div>
+        <button type="button" class="lightbox-close editor-close" id="editor-close-btn" aria-label="Close editor">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="editor-help">
+        Perubahan disimpan langsung di browser ini (localStorage) agar kamu bisa melihat hasilnya segera.
+      </p>
+
+      <div class="field-group">
+        <label for="edit-date">Tanggal / keterangan surat</label>
+        <input type="text" id="edit-date" name="date" required>
+      </div>
+
+      <div class="field-group">
+        <label for="edit-salutation">Kalimat pembuka (efek mengetik)</label>
+        <input type="text" id="edit-salutation" name="salutation" required>
+      </div>
+
+      <div class="field-group">
+        <label for="edit-paragraphs">Isi surat (pisahkan tiap paragraf dengan satu baris kosong)</label>
+        <textarea id="edit-paragraphs" name="paragraphs" rows="6" required></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label for="edit-closing">Penutup</label>
+          <input type="text" id="edit-closing" name="closing" required>
+        </div>
+        <div class="field-group">
+          <label for="edit-signature">Nama / tanda tangan</label>
+          <input type="text" id="edit-signature" name="signature" required>
+        </div>
+      </div>
+
+      <div class="editor-actions">
+        <button type="button" class="text-btn" id="reset-letter-btn">Kembalikan default</button>
+        <div class="editor-actions-right">
+          <button type="button" class="btn btn-secondary" id="copy-letter-json-btn">Salin config</button>
+          <button type="submit" class="btn btn-primary" autofocus>Simpan surat</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ================================================================
+       PERSONALIZE GUIDE MODAL (<dialog closedby="any">)
+       ================================================================ -->
+  <dialog id="guide-dialog" class="editor-dialog" closedby="any" aria-labelledby="guide-title">
+    <div class="editor-shell">
+      <div class="editor-header">
+        <div>
+          <p class="eyebrow">Quick Customization</p>
+          <h1 class="editor-title" id="guide-title">Personalize This Page</h1>
+        </div>
+        <button type="button" class="lightbox-close editor-close" id="guide-close-btn" aria-label="Close customization guide" autofocus>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="guide-steps">
+        <div class="guide-step">
+          <h2>1. Ganti Semua Teks, Tanggal &amp; Cerita</h2>
+          <p>Buka file <code>js/content.js</code>. Seluruh judul, caption galeri, isi surat, kartu Little Things, tanggal Timeline, hingga pesan penutup tersimpan rapi di satu tempat.</p>
+        </div>
+        <div class="guide-step">
+          <h2>2. Ganti Foto Pribadi</h2>
+          <p>Simpan foto di folder <code>assets/images/</code> lalu ubah path <code>src</code> di <code>js/content.js</code> (dan hapus <code>hasModernFormats: true</code> jika hanya memakai file <code>.jpg</code>/<code>.png</code> biasa).</p>
+        </div>
+        <div class="guide-step">
+          <h2>3. Ganti Lagu</h2>
+          <p>Taruh file audio di <code>assets/audio/our-song.mp3</code> lalu isi properti <code>music.src</code> di <code>js/content.js</code>. Kamu juga bisa langsung mengujinya lewat tombol <em>Ganti dengan file audio</em> di bagian Music.</p>
+        </div>
+      </div>
+
+      <div class="editor-actions">
+        <button type="button" class="btn btn-primary" id="guide-done-btn">Mengerti</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
